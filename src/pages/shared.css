@@ -1,0 +1,302 @@
+.out-sleeping-page {
+    width: 100%;
+    /* 상단 타이틀과 필터는 고정하고 목록만 스크롤되도록 화면 높이에 맞춘다 */
+    flex: 0 0 auto;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--dds-color-background-default);
+}
+
+.out-sleeping-page__body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: calc(env(safe-area-inset-top) + 20px) 16px
+        calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.out-sleeping-page__body
+    > *:not(.out-sleeping-list):not(.no-permission):not(.loading-spinner) {
+    flex-shrink: 0;
+}
+
+.out-sleeping-page__body--centered {
+    justify-content: center;
+}
+
+/* ── 상단 타이틀 ── */
+
+.out-sleeping-page__title {
+    overflow: hidden;
+    /* 실제 높이보다 넉넉한 값 — 접을 때 애니메이션을 주려고 둔다 */
+    max-height: 80px;
+    opacity: 1;
+    transition:
+        max-height 0.2s ease,
+        opacity 0.2s ease,
+        margin-bottom 0.2s ease;
+}
+
+/* 목록을 내리면 타이틀을 접어서 목록을 더 길게 보여준다 */
+.out-sleeping-page--scrolled .out-sleeping-page__title {
+    max-height: 0;
+    opacity: 0;
+    /* body의 gap까지 같이 접는다 */
+    margin-bottom: -16px;
+}
+
+/* ── 날짜 선택 ── */
+
+.out-sleeping-page__date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.out-sleeping-page__date-nav {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--dds-color-border-normal);
+    border-radius: 12px;
+    background-color: var(--dds-color-background-surface);
+    color: var(--dds-color-text-primary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.out-sleeping-page__date-nav:active {
+    opacity: 0.75;
+}
+
+/*
+ * 날짜 입력은 기기 기본 달력을 그대로 쓴다.
+ * iOS 사파리는 date 입력의 기본 높이가 제각각이라 높이를 직접 맞춘다.
+ */
+.out-sleeping-page__date-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--dds-color-border-normal);
+    border-radius: 12px;
+    background-color: var(--dds-color-background-surface);
+    color: var(--dds-color-text-primary);
+    font-size: clamp(13px, 4vw, 16px);
+    text-align: center;
+    appearance: none;
+}
+
+.out-sleeping-page__today {
+    flex-shrink: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--dds-color-fill-primary, #2a2c2c);
+    color: var(--dds-color-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.out-sleeping-page__today:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* ── 필터 ── */
+
+.out-sleeping-page__field-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.out-sleeping-page__field-group > * {
+    min-width: 0;
+}
+
+.out-sleeping-page__search {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── 일괄 처리 버튼 ── */
+
+.out-sleeping-page__bulk {
+    display: flex;
+    gap: 8px;
+}
+
+.out-sleeping-page__bulk-button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    color: var(--dds-color-static-white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.out-sleeping-page__bulk-button:active {
+    opacity: 0.75;
+}
+
+.out-sleeping-page__bulk-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.out-sleeping-page__bulk-button--allow {
+    background-color: var(--dds-color-brand-primary);
+}
+
+.out-sleeping-page__bulk-button--danger {
+    background-color: var(--dds-color-status-error);
+}
+
+/* ── 목록 ── */
+
+.out-sleeping-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.out-sleeping-list__header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dds-color-text-primary);
+}
+
+.out-sleeping-list__header span[aria-hidden='true'] {
+    color: var(--dds-color-text-tertiary);
+}
+
+.out-sleeping-list__count {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dds-color-text-tertiary);
+}
+
+.out-sleeping-list__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--dds-color-background-surface);
+    border-radius: 16px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+}
+
+.out-sleeping-list__item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 16px;
+    border: none;
+    border-bottom: 1px solid var(--dds-color-border-subtle);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.out-sleeping-list__item:last-child {
+    border-bottom: none;
+}
+
+.out-sleeping-list__item:active {
+    background-color: var(--dds-color-fill-hover, rgba(255, 255, 255, 0.04));
+}
+
+.out-sleeping-list__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dds-color-text-primary);
+}
+
+/* 길어질 수 있는 이름만 줄이고 뒤따르는 정보는 한 줄에 그대로 둔다 */
+.out-sleeping-list__name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.out-sleeping-list__meta {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.out-sleeping-list__dot {
+    flex-shrink: 0;
+    color: var(--dds-color-text-tertiary);
+    font-size: 13px;
+}
+
+.out-sleeping-list__status {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dds-color-text-tertiary);
+}
+
+.out-sleeping-list__status--allowed {
+    color: var(--dds-color-status-success);
+}
+
+.out-sleeping-list__status--denied {
+    color: var(--dds-color-status-error);
+}
+
+.out-sleeping-list__empty {
+    margin: 0;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--dds-color-text-tertiary);
+}
+
+.out-sleeping-list__error {
+    margin: 0;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--dds-color-status-error);
+}
+
+@media (min-width: 768px) {
+    .out-sleeping-page {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
