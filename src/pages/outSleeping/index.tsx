@@ -233,19 +233,21 @@ export const OutSleepingPage = () => {
                                     onClick={() => setSelected(application)}
                                 >
                                     <span className="out-sleeping-list__info">
-                                        <span className="out-sleeping-list__name">
-                                            {application.student.name}
+                                        <span className="out-sleeping-list__identity">
+                                            <span className="out-sleeping-list__name">
+                                                {application.student.name}
+                                            </span>
+                                            <span className="out-sleeping-list__dot">
+                                                ·
+                                            </span>
+                                            <span className="out-sleeping-list__meta">
+                                                {getStudentNumber(
+                                                    application.student
+                                                )}
+                                            </span>
                                         </span>
-                                        <span className="out-sleeping-list__dot">
-                                            ·
-                                        </span>
-                                        <span className="out-sleeping-list__meta">
-                                            {getStudentNumber(application.student)}
-                                        </span>
-                                        <span className="out-sleeping-list__dot">
-                                            ·
-                                        </span>
-                                        <span className="out-sleeping-list__meta">
+
+                                        <span className="out-sleeping-list__period">
                                             {formatPeriod(
                                                 application.startAt,
                                                 application.endAt

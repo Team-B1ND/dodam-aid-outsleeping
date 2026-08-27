@@ -217,7 +217,7 @@
     align-items: center;
     gap: 12px;
     width: 100%;
-    padding: 18px 16px;
+    padding: 14px 16px;
     border: none;
     border-bottom: 1px solid var(--dds-color-border-subtle);
     background: transparent;
@@ -233,18 +233,29 @@
     background-color: var(--dds-color-fill-hover, rgba(255, 255, 255, 0.04));
 }
 
+/*
+ * 한 줄에 이름·학번·기간을 다 넣으면 가로가 좁은 기기에서 이름부터 잘린다.
+ * 이름과 학번을 윗줄에, 기간을 아랫줄에 두어 이름이 먼저 자리를 차지하게 한다.
+ */
 .out-sleeping-list__info {
     flex: 1;
     min-width: 0;
     display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.out-sleeping-list__identity {
+    display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
     font-size: 15px;
     font-weight: 500;
     color: var(--dds-color-text-primary);
 }
 
-/* 길어질 수 있는 이름만 줄이고 뒤따르는 정보는 한 줄에 그대로 둔다 */
+/* 그래도 넘칠 만큼 긴 이름은 말줄임표로 자른다 */
 .out-sleeping-list__name {
     min-width: 0;
     overflow: hidden;
@@ -254,6 +265,12 @@
 
 .out-sleeping-list__meta {
     flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.out-sleeping-list__period {
+    font-size: 13px;
+    color: var(--dds-color-text-tertiary);
     white-space: nowrap;
 }
 
