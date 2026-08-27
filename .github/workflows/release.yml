@@ -12,13 +12,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 버전을 고정하지 않으면 최신 pnpm(11.x)이 깔린다. 11은 Node 22 이상이 필요하고
+      # 하루가 안 된 패키지를 막는 정책(minimumReleaseAge)이 기본으로 켜져 있어서,
+      # 로컬에서 만든 lockfile을 그대로 거절한다. packageManager 필드의 버전을 쓴다.
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'pnpm'
 
-      - run: npm install -g pnpm
-
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
 
       - run: pnpm run build
         env:
