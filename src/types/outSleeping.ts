@@ -3,6 +3,23 @@ import type { PageResponse } from '@b1nd/api-client';
 
 export type OutSleepingStatus = 'PENDING' | 'ALLOWED' | 'DENIED';
 
+export type OutSleepingReasonType =
+    | 'PERSONAL'
+    | 'TRAINING'
+    | 'INTERNSHIP'
+    | 'SILICON_VALLEY'
+    | 'SICK_LEAVE'
+    | 'ETC';
+
+export const OUT_SLEEPING_REASON_LABELS: Record<OutSleepingReasonType, string> = {
+    PERSONAL: '일반 외박',
+    TRAINING: '연수',
+    INTERNSHIP: '현장실습',
+    SILICON_VALLEY: '실리콘벨리',
+    SICK_LEAVE: '병가',
+    ETC: '기타',
+};
+
 export interface OutSleepingStudent {
     name: string;
     grade: number;
@@ -12,7 +29,8 @@ export interface OutSleepingStudent {
 
 export interface OutSleepingApplication {
     publicId: string;
-    reason: string;
+    reasonType: OutSleepingReasonType;
+    reason: string | null;
     status: OutSleepingStatus;
     student: OutSleepingStudent;
     /** 출발 일자 (`YYYY-MM-DD`) */
@@ -56,3 +74,9 @@ export const revertOutSleeping = (publicId: string) =>
 /** 학번 표기 — 예: `2404` */
 export const getStudentNumber = ({ grade, room, number }: OutSleepingStudent) =>
     `${grade}${room}${String(number).padStart(2, '0')}`;
+
+/** 사유 표기 — 기타는 학생이 쓴 사유를 괄호로 붙인다 */
+export const formatReason = ({ reasonType, reason }: OutSleepingApplication) =>
+    reasonType === 'ETC' && reason
+        ? `기타 (${reason})`
+        : OUT_SLEEPING_REASON_LABELS[reasonType];

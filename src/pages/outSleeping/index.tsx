@@ -10,6 +10,7 @@ import { useOutSleepingApplications } from '../../hooks/useOutSleepingApplicatio
 import { useOutSleepingActions } from '../../hooks/useOutSleepingActions';
 import {
     getStudentNumber,
+    OUT_SLEEPING_REASON_LABELS,
     type OutSleepingApplication,
     type OutSleepingStatus,
 } from '../../types/outSleeping';
@@ -17,9 +18,10 @@ import { formatPeriod, getToday, shiftDate } from '../../utils/date';
 import { DROPDOWN_STYLE } from '../dropdownStyle';
 
 // 드롭다운 라벨이자 "거르지 않음"을 뜻하는 값 — 필터 조건과 반드시 같아야 한다
-const ALL_GRADES = '모든 학년';
-const ALL_CLASS_ROOMS = '모든 학반';
-const ALL_STATUSES = '모든 상태';
+const ALL_GRADES = '학년';
+const ALL_CLASS_ROOMS = '반';
+const ALL_STATUSES = '상태';
+const ALL_REASONS = '사유';
 
 const GRADES = [
     { name: ALL_GRADES, value: ALL_GRADES },
@@ -43,6 +45,14 @@ const STATUSES = [
     { name: '거절', value: '거절' },
 ];
 
+const REASONS = [
+    { name: ALL_REASONS, value: ALL_REASONS },
+    ...Object.entries(OUT_SLEEPING_REASON_LABELS).map(([value, name]) => ({
+        name,
+        value,
+    })),
+];
+
 const STATUS_TEXT: Record<OutSleepingStatus, string> = {
     PENDING: '대기중',
     ALLOWED: '승인',
@@ -63,6 +73,7 @@ export const OutSleepingPage = () => {
     const [gradeSelected, setGradeSelected] = useState(ALL_GRADES);
     const [classRoomSelected, setClassRoomSelected] = useState(ALL_CLASS_ROOMS);
     const [statusSelected, setStatusSelected] = useState(ALL_STATUSES);
+    const [reasonSelected, setReasonSelected] = useState(ALL_REASONS);
     const [searchTerm, setSearchTerm] = useState('');
     const [selected, setSelected] = useState<OutSleepingApplication | null>(null);
     const [isBulkDenying, setIsBulkDenying] = useState(false);
@@ -97,11 +108,16 @@ export const OutSleepingPage = () => {
         const matchStatus =
             statusSelected === ALL_STATUSES ||
             STATUS_TEXT[application.status] === statusSelected;
+        const matchReason =
+            reasonSelected === ALL_REASONS ||
+            application.reasonType === reasonSelected;
         const matchSearch = searchTerm
             ? student.name.includes(searchTerm.trim())
             : true;
 
-        return matchGrade && matchClass && matchStatus && matchSearch;
+        return (
+            matchGrade && matchClass && matchStatus && matchReason && matchSearch
+        );
     });
 
     // 일괄 처리는 지금 화면에 보이는 대기 중 신청만 대상으로 한다
@@ -166,6 +182,12 @@ export const OutSleepingPage = () => {
                     items={STATUSES}
                     value={statusSelected}
                     onSelectedItemChange={(item) => setStatusSelected(item.value)}
+                    customStyle={DROPDOWN_STYLE}
+                />
+                <Dropdown
+                    items={REASONS}
+                    value={reasonSelected}
+                    onSelectedItemChange={(item) => setReasonSelected(item.value)}
                     customStyle={DROPDOWN_STYLE}
                 />
             </div>

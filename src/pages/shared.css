@@ -118,8 +118,8 @@
 
 .out-sleeping-page__field-group {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.78fr) minmax(0, 1fr) minmax(0, 1.32fr);
+    gap: 6px;
 }
 
 .out-sleeping-page__field-group > * {

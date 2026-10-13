@@ -5,18 +5,18 @@ type DropdownStyle = NonNullable<
     ComponentProps<typeof Dropdown>['customStyle']
 >;
 
-const FONT_SIZE = 'clamp(13px, 4vw, 18px)';
+const FONT_SIZE = 'clamp(13px, 3.8vw, 16px)';
 
 /**
- * 드롭다운은 기본 너비가 min-content라서 가로가 좁은 기기에서 칸을 넘쳐
- * 옆 드롭다운과 붙어 보인다. 칸 너비를 넘지 않게 막고, 글자 크기를 화면 폭에
- * 맞춰 줄인 뒤 그래도 모자라면 말줄임표로 잘라낸다.
+ * 드롭다운은 기본 너비가 min-content라서 칸마다 너비가 들쭉날쭉하다.
+ * 칸을 꽉 채우게 하고, 한 줄에 4개가 들어가도록 여백과 글자 크기를 줄인 뒤
+ * 그래도 모자라면 말줄임표로 잘라낸다.
  */
 export const DROPDOWN_STYLE: DropdownStyle = {
     height: '44px',
-    maxWidth: '100%',
-    gap: '6px',
-    padding: '8px 10px',
+    width: '100%',
+    gap: '4px',
+    padding: '8px',
 
     // 선택된 값
     '> p': {

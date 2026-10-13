@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Dialog } from '../../../../components/Dialog';
 import {
+    formatReason,
     getStudentNumber,
     type OutSleepingApplication,
 } from '../../../../types/outSleeping';
@@ -47,7 +48,7 @@ export const ApplicationDialog = ({
                 <p className="dialog__row">
                     도착 일자 : {formatMonthDay(application.endAt)}
                 </p>
-                <p className="dialog__row">사유 : {application.reason}</p>
+                <p className="dialog__row">사유 : {formatReason(application)}</p>
             </div>
 
             {error && <p className="dialog__error">{error}</p>}
